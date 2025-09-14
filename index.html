@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mobile Number Masking</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    input { font-size: 18px; padding: 8px; width: 250px; margin-bottom: 10px; }
+    button { font-size: 16px; padding: 8px 12px; }
+  </style>
+</head>
+<body>
+  <h3>Enter Mobile Number:</h3>
+  <input type="text" id="mobileInput" maxlength="10" placeholder="Enter 10-digit number">
+
+  <script>
+    const input = document.getElementById("mobileInput");
+    let actualNumber = "";
+
+
+    input.addEventListener("keydown", function(e) {
+        if (/^\d$/.test(e.key)) { // To check if the key is a digit
+            actualNumber += e.key;
+        } else if (e.key === "Backspace") {
+            actualNumber = actualNumber.slice(0, -1);
+        }
+        
+        updateMasked();
+        e.preventDefault();
+    });
+
+    function updateMasked() {
+      let masked = "";
+      for (let i = 0; i < actualNumber.length; i++) {
+        masked += (i % 2 === 1) ? "X" : actualNumber[i];
+      }
+      input.value = masked;
+    }
+
+  </script>
+</body>
+</html>
